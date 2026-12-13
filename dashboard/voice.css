@@ -1,0 +1,82 @@
+/* Live mode only. Controls participate in the existing footer layout. */
+.with-voice #mHint, .with-voice.privacy :is(.voice-actions,.voice-caption),
+.voice-actions button[hidden], .voice-caption:empty, #voiceWords:empty {display:none}
+.voice-actions,.voice-choices {display:flex;align-items:center;gap:8px}
+.voice-actions {flex:none}
+#monday .voice-actions button,#wake .foot .voice-actions button,#voiceDialog button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-weight:700;font-size:clamp(14px,1.1vw,19px);cursor:pointer;
+  border:var(--border);padding:0 14px;min-height:42px;background:var(--tile);
+  color:var(--bone);white-space:nowrap;touch-action:manipulation;
+}
+#monday .voice-actions button[hidden],#wake .foot .voice-actions button[hidden],#voiceDialog button[hidden] {display:none}
+.voice-talk svg {width:17px;height:17px}
+:is(#monday,#wake .foot) .voice-actions button.voice-talk, #voiceDialog #voiceStart {
+  border-color:var(--accent);background:var(--accent);color:var(--onAccent);
+}
+:is(#monday,#wake .foot) .voice-actions button:is([aria-pressed="true"],.voice-stop) {
+  border-color:var(--accent);color:var(--accent)
+}
+:is(#monday,#wake .foot) .voice-actions button:hover, #voiceDialog button:hover {
+  border-color:var(--accent);filter:brightness(1.13)
+}
+:is(.voice-actions,#voiceDialog) button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.voice-caption {
+  padding-block:6px;line-height:1.35;font-size:clamp(14px,1.15vw,20px);
+  color:var(--bone);overflow-wrap:anywhere;max-height:4.8em;overflow:auto;
+}
+#monday .voice-caption {min-width:0;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#monday:has(.voice-caption:not(:empty)) #mText {display:none}
+.with-voice #monday :is(#mAsk,#mClose) {min-height:42px}
+.with-voice .wb {margin-bottom:max(3vw,48px)}
+.with-voice .board-deck .wake .foot {flex-wrap:wrap}
+.with-voice .board-deck .wake.asking-alongside .ask-box {max-height:44%;overflow:auto}
+.with-voice .board-deck .wake .turn-activity {max-height:35%;overflow:auto}
+#voiceDialog {
+  inset:0;margin:auto;width:min(94vw,31rem);max-height:90dvh;overflow:auto;
+  background:var(--tile);color:var(--bone);border:var(--border);border-top:3px solid var(--accent);
+  padding:clamp(18px,3vw,34px);font-size:16px;
+}
+#voiceDialog::backdrop {background:rgb(8 6 4 / .8)}
+.voice-kicker {color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+#voiceHeading {font-size:clamp(25px,4vw,34px);line-height:1.1;letter-spacing:-.045em;margin:14px 0}
+#voiceHelp {color:#d0c4b5;line-height:1.5}
+#voiceWords {margin-top:16px;overflow-wrap:anywhere;max-height:20dvh;overflow:auto;font-size:20px;font-weight:700}
+.voice-choices {flex-wrap:wrap;margin-top:22px}
+#voiceDialog #voiceType {color:var(--accent);background:var(--tile2)}
+#voiceDialog #voiceCancel {border:0;color:var(--bone);margin-left:auto}
+@media(max-width:1100px) {
+  .with-voice .wb {margin-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .with-voice #monday {padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px) {
+  .with-voice .wb {margin-bottom:calc(106px + env(safe-area-inset-bottom))}
+  .with-voice #monday {gap:6px;padding-inline:12px}
+  #monday :is(.tx,.voice-caption) {flex:1 1 65%;padding:0;font-size:13px}
+  #monday .voice-actions {flex:auto}
+  #monday .voice-actions button,#wake .foot .voice-actions button,
+  .with-voice #wake .foot #wakeType,.with-voice #monday :is(#mAsk,#mClose) {
+    min-height:44px;font-size:14px;padding:0 10px;flex:auto;
+  }
+  .with-voice #monday.working #mAsk {font-size:13px}
+  .with-voice #monday.working .voice-actions .voice-read {display:none}
+  .with-voice .board-deck .wake .foot {gap:6px}
+  .with-voice #wake .foot :is(#wakeHint,#wakeTouchHint) {display:none}
+  #wake .foot .voice-actions {flex:auto}
+  .voice-actions {gap:6px}
+  .voice-choices {display:grid;grid-template-columns:1fr 1fr}
+  #voiceDialog #voiceStart,#voiceDialog #voiceCancel {grid-column:1/-1;margin:0}
+  #voiceDialog #voiceType {grid-column:1/-1}
+}
+@media(max-width:380px) {
+  .with-voice #wake .foot .voice-actions button,.with-voice #wake .foot #wakeType,
+  .with-voice #monday :is(#mAsk,#mClose),#monday .voice-actions button {
+    font-size:13px;padding:0 6px;
+  }
+  .voice-talk svg {display:none}
+}
+@media(max-height:560px) {
+  .with-voice #wake {overflow:auto}
+  .with-voice #wake .answer-body {min-height:96px}
+  .with-voice #wake.asking-alongside .ask-box {max-height:none}
+}

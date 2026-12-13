@@ -7,3 +7,8 @@ __pycache__/
 Thumbs.db
 .pytest_cache/
 *.sqlite*
+
+# Never share private review exports or local login data.
+monday-review*.json
+.monday-hq/
+auth.json

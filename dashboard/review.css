@@ -1,0 +1,89 @@
+/* The picker shares the header with the clock. It never floats over the answer. */
+.review-start,.scene-controls .review-start,.review-strip button,.review-dialog button {
+  color:var(--bone);background:var(--tile2);border:1px solid #665542;border-radius:5px;
+  font:inherit;font-size:14px;font-weight:700;min-height:38px;padding:7px 12px;
+  white-space:nowrap;cursor:pointer;touch-action:manipulation;
+}
+.clockwrap .review-start {margin-left:auto;margin-right:clamp(0px,1.2vw,20px)}
+.in-scene .clockwrap .review-start,.privacy .review-start,.privacy .review-strip,
+.privacy .review-dialog,.review-strip[hidden] {display:none}
+.review-start::before {
+  content:"";display:inline-block;width:10px;height:8px;margin-right:7px;
+  border:1.6px solid var(--accent);border-radius:3px 3px 3px 0;
+  vertical-align:1px;box-shadow:-2px 4px 0 -2px var(--tile2),-3px 5px 0 -2px var(--accent);
+}
+.review-start[aria-pressed=true],.scene-controls .review-start[aria-pressed=true] {
+  background:var(--accent);color:var(--onAccent);border-color:var(--accent);
+}
+.review-start[aria-pressed=true]::before {display:none}
+.review-start[aria-pressed=false]:hover,.scene-controls .review-start[aria-pressed=false]:hover,.review-dialog button:hover {
+  border-color:var(--accent);color:var(--accent);
+}
+.review-start:focus-visible,.review-strip button:focus-visible,.review-dialog :focus-visible {
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+.review-picking :is(#board,#monday) :not(.review-start,.review-strip,.review-strip *){
+  cursor:crosshair;
+}
+[data-review-mark] {outline:3px solid var(--accent)!important;outline-offset:-3px!important}
+.gold[data-review-mark] {outline-color:var(--bone)!important}
+.review-strip {
+  display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;
+  color:var(--bone);background:var(--tile);border-left:3px solid var(--accent);
+  flex:none;padding:6px 10px;line-height:1.2;font-size:15px;font-weight:700;
+}
+.review-strip span {margin-right:auto}
+.review-strip button {border:0;background:transparent;color:var(--accent)}
+.review-strip button:last-child {color:var(--bone)}
+.review-dialog {
+  inset:0;margin:auto;width:min(94vw,32rem);max-width:none;max-height:88vh;max-height:88dvh;
+  overflow:auto;overscroll-behavior:contain;border:1px solid #594c3b;border-top:3px solid var(--accent);
+  background:var(--tile);color:var(--bone);padding:clamp(18px,4vw,28px);border-radius:7px;
+  font-size:16px;line-height:1.45;box-shadow:0 16px 64px #08070580;
+}
+.review-dialog::backdrop {background:rgb(7 5 3 / .69)}
+.review-dialog header,.review-actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.review-dialog h2 {font-size:26px;line-height:1.1;letter-spacing:-.045em}
+.review-dialog p {margin:8px 0 18px;color:#d1c4b3;font-size:14px}
+.review-dialog label,.review-dialog h3 {display:block;font-size:16px;color:var(--accent);font-weight:700}
+.review-dialog textarea {
+  display:block;width:100%;min-height:118px;max-height:32dvh;resize:vertical;
+  background:var(--ground);color:var(--bone);border:1px solid #77634a;border-radius:4px;
+  font:inherit;line-height:1.4;padding:12px;margin:8px 0 16px;
+}
+.review-dialog textarea::placeholder {color:#b2a693}
+.review-dialog .review-actions {flex-wrap:wrap}
+.review-dialog .review-quiet {background:transparent;border-color:transparent;padding-inline:5px}
+.review-dialog .review-primary {background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.review-dialog .review-primary:hover {background:var(--bone);color:var(--ground)}
+.review-dialog .review-primary:disabled {background:var(--tile2);color:#b2a693;border-color:#625644;cursor:default}
+.review-dialog .review-warning {color:#ffcf90}
+.review-dialog section {border-top:1px solid #504535;padding:16px 0}
+.review-dialog section:last-child {padding-bottom:0}
+.review-dialog section .review-text {white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;color:var(--bone)}
+.review-dialog section .review-actions {justify-content:flex-start}
+.review-dialog .review-draft {margin-left:auto;color:var(--accent)}
+.review-dialog .review-disclosure {margin-top:16px}
+@media(max-width:640px){
+  .clockwrap .review-start {margin-right:4px}
+  .review-start,.scene-controls .review-start {padding-inline:9px;font-size:13px;min-height:40px}
+  .review-start::before {display:none}
+  .review-strip {font-size:13px;padding:4px 7px;gap:4px}
+  .review-strip button {padding-inline:4px;font-size:13px;min-height:42px}
+  .review-dialog button {min-height:42px;padding-inline:10px}
+  .in-scene .top:has(.review-start) {gap:6px}
+}
+@media(max-width:460px) {
+  body.in-scene:not(.privacy) .top:has(.review-start) .dateline {display:none}
+  body.in-scene:not(.privacy) .top:has(.review-start) .clock {font-size:26px}
+  body.in-scene:not(.privacy) .scene-controls:has(.review-start) button {font-size:13px}
+}
+@media(max-width:360px){
+  body.in-scene:not(.privacy) .top:has(.review-start) .clockwrap {display:none}
+  .scene-controls:has(.review-start) {width:100%;justify-content:space-between}
+  .review-dialog .review-draft {width:100%;margin:0}
+  .review-dialog button {font-size:13px;padding-inline:7px}
+}
+@media(max-width:360px){
+  #wake .artifact-kicker {font-size:10px;letter-spacing:.06em}
+}

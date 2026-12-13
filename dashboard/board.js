@@ -495,7 +495,7 @@ function paintStatus() {
   if ($('roomMessageReceipt').textContent !== messageReceipt) $('roomMessageReceipt').textContent = messageReceipt;
   paintRoomElapsed();
   var state = ignoreSceneResult ? 'idle' : turnState;
-  var text = 'Try a sample';
+  var text = document.documentElement.dataset.adapter === 'live' ? 'Ask a question' : 'Try a sample';
   var hint = 'Keyboard only';
   if (!online) { state = 'down'; text = 'Monday is offline'; hint = 'Reconnecting…'; }
   else if (answerPending) { state = 'working'; text = progress || 'Request sent'; hint = receipt; }
@@ -542,7 +542,13 @@ function setMonday(state) {
 function hasRoomAnswer() {
   return !!$('wReply').textContent || !$('artifactView').hidden || !$('firstRoomView').hidden;
 }
-function expireAnswer() { hideWake(); }
+function expireAnswer() {
+  if (document.querySelector('dialog[open]')) {
+    hideTimer = setTimeout(expireAnswer, 5000);
+    return;
+  }
+  hideWake();
+}
 function beginQuestion(text, accepted = false) {
   if (Date.now() < suppressVeilUntil || roomUpdate?.running) return;
   if (typeof keepCatalogForSpeech === 'function' && keepCatalogForSpeech(text)) return;

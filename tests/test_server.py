@@ -8,10 +8,10 @@ from monday.room_stream import ScreenStream
 from run import create_server
 
 
-class LocalDemo(unittest.TestCase):
+class ServerFixture(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = create_server()
+        cls.server = create_server(account=getattr(cls, "account", None))
         cls.origin = f"http://127.0.0.1:{cls.server.server_port}"
         cls.thread = Thread(target=cls.server.serve_forever, args=(0.05,), daemon=True)
         cls.thread.start()
@@ -39,6 +39,7 @@ class LocalDemo(unittest.TestCase):
         self.assertEqual(headers.get_content_type(), "application/json")
         return json.loads(body)
 
+class LocalDemo(ServerFixture):
     def test_only_dashboard_assets_are_served(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
         for path in ("/", "/board.js", "/board.css", "/codex-room.js", "/demo.css", "/samples.js", "/demo.js"):
@@ -82,3 +83,27 @@ class LocalDemo(unittest.TestCase):
         self.assertEqual(answer["card"]["summary"], "")
         card = {key: answer["card"][key] for key in ("summary", "kind", "title", "rows")}
         self.assertEqual(result["liveCard"], ScreenStream().feed(json.dumps(card)))
+
+
+class LiveDashboard(ServerFixture):
+    account = ("unused", {})
+
+    def test_live_mode_and_cancellation_boundaries(self):
+        code, headers, body = self.request("GET", "/")
+        self.assertEqual(code, 200)
+        self.assertIn(b'data-adapter="live"', body)
+        self.assertIn("microphone=(self)", headers["Permissions-Policy"])
+        for path in ("/live", "/cancel"):
+            self.assertEqual(self.request("GET", path)[0], 404)
+            self.assertEqual(self.request("POST", path, "{}")[0], 403)
+            self.assertEqual(self.request("POST", path, "{}", Origin=self.origin,
+                                          **{"Content-Type": "application/json"})[0], 400)
+
+    def test_local_navigation_over_stream(self):
+        code, headers, body = self.request(
+            "POST", "/live", json.dumps({"id": "a" * 36, "text": "Previous result"}),
+            Origin=self.origin, **{"Content-Type": "application/json"})
+        self.assertEqual(code, 200)
+        self.assertEqual(headers.get_content_type(), "application/x-ndjson")
+        self.assertEqual(json.loads(body), {"result": {"navigate": -1}})
+        self.assertFalse(self.server.active)
