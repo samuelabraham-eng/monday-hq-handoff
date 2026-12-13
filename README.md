@@ -1,12 +1,14 @@
 # Monday HQ · Try the dashboard
 
-**Two minutes. No subscription, login or installation.** Use a computer with a current browser. The demo uses made-up data. No need to connect your ChatGPT account, microphone or any of your files.
+**Two minutes. No subscription, login or installation.** A phone or computer with a current browser is enough. The demo uses made-up data. No need to connect your ChatGPT account, microphone or any of your files.
 
-[**Download the single-file demo**](https://github.com/samuelabraham-eng/monday-hq-handoff/releases/download/v1.0.0/Monday-Preview.html) · [Source ZIP](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)
+**[Open the two-minute demo](https://samuelabraham-eng.github.io/monday-hq-handoff/)** · [Single-file demo](https://github.com/samuelabraham-eng/monday-hq-handoff/releases/download/v1.0.0/Monday-Preview.html) · [Source ZIP](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)
 
-Open the downloaded `Monday-Preview.html` in a desktop browser, tap **Try the dashboard** and follow the checks below. The file includes all the samples. You can send feedback privately without a GitHub account.
+Open the demo link, tap **Try the dashboard** and follow the checks below. Tap **Dashboard** between tests. You can send feedback privately without a GitHub account.
 
-## Want to open the project folder?
+## Prefer to test offline?
+
+Download **Single-file demo** and open `Monday-Preview.html` in your desktop browser. It includes all the samples.
 
 To edit the code, choose **Source ZIP** instead.
 
@@ -18,7 +20,7 @@ To edit the code, choose **Source ZIP** instead.
 
 1. Tap **Try the dashboard → Compare & chart → Visualize it**. Check for North 12, South 8 and West 16 hours. Do the labels, bars and numbers agree?
 2. Tap **Blue title → Larger title → Undo → Undo**. Do the numbers stay put and the title return to normal?
-3. Tap **Dashboard → Slow follow-up**. Can you tell that Monday heard the second request? Use the arrows to compare the two results.
+3. Tap **Slow follow-up**. Can you tell that Monday heard the second request? Use the arrows to compare the two results.
 4. Try **Preview gap** or **Stuck working**. The first stays blank for four seconds. The second waits until you tap **Close out**. What would make it clear what to do next?
 
 **Send a private reply to whoever shared the link.** A screenshot of just the demo helps. You can copy this sentence.
