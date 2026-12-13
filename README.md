@@ -4,7 +4,7 @@ I want to ask Monday a question on my TV, say “Visualize it,” then edit the 
 
 **[Start here · What’s broken and how to help](https://github.com/samuelabraham-eng/monday-hq-handoff/blob/main/HANDOFF.md)**
 
-Give `HANDOFF.md` to Claude or Codex, or copy the prompt inside it. It walks through one bug you can reproduce without signing in. Design feedback helps too.
+Give `HANDOFF.md` to Claude or Codex, or copy the prompt inside it. It guides your assistant through testing a fix and opening a [pull request](https://github.com/samuelabraham-eng/monday-hq-handoff/pulls) from your own GitHub fork. Send back the numbered link. You can also test offline without a GitHub account.
 
 **[Try the dashboard](https://samuelabraham-eng.github.io/monday-hq-handoff/)** · **[Download Monday Live](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)** · [Report a problem](https://github.com/samuelabraham-eng/monday-hq-handoff/issues)
 

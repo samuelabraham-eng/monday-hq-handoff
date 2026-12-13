@@ -67,4 +67,4 @@ The adapter serves listed dashboard assets. Opening the hosted page or HTML dire
 
 ## Send back
 
-Open a pull request from a fork or privately send a patch. Include one failing example, the expected result and the test output. A screenshot using the demo numbers is helpful. Mention whether the change affects the extracted logic or only the simulation. Please avoid sending environment files, logs or credentials. Third-party notices are in [NOTICE.md](NOTICE.md).
+Follow the [test and pull request checklist](HANDOFF.md#give-this-to-claude-or-codex). Submit from your fork to the public handoff’s `main`, verify the changed files and return the numbered pull request URL. If GitHub access is unavailable, send a patch and test results privately. Third-party notices are in [NOTICE.md](NOTICE.md).
