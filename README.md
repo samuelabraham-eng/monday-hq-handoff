@@ -1,6 +1,10 @@
 # Monday HQ · Talk, visualize, review
 
-Monday should answer a question on a shared screen, turn the answer into a chart and understand the next request while keeping the right numbers in view.
+I want to ask Monday a question on my TV, say “Visualize it,” then edit the chart by voice. Sometimes the screen stays on “Working,” misses the next request or describes the edit instead of doing it.
+
+**[Start here · What’s broken and how to help](https://github.com/samuelabraham-eng/monday-hq-handoff/blob/main/HANDOFF.md)**
+
+Give `HANDOFF.md` to Claude or Codex, or copy the prompt inside it. It walks through one bug you can reproduce without signing in. Design feedback helps too.
 
 **[Try the dashboard](https://samuelabraham-eng.github.io/monday-hq-handoff/)** · **[Download Monday Live](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)** · [Report a problem](https://github.com/samuelabraham-eng/monday-hq-handoff/issues)
 
@@ -8,7 +12,7 @@ Monday should answer a question on a shared screen, turn the answer into a chart
 | --- | --- |
 | Give design feedback | Open **Try the dashboard** on a phone or computer. No account needed. Click **Review**, pick a detail and save a note. |
 | Talk to Monday for real | Download the ZIP and follow the setup below on a computer. You need your own ChatGPT account with Codex access. |
-| Work on a fix | Open the unzipped folder in your editor. See the [code map and known issues](DEVELOPERS.md). |
+| Work on a fix | Open the unzipped folder in Claude Code or Codex and paste the [handoff prompt](HANDOFF.md#give-this-to-claude-or-codex). |
 
 ## Try Monday Live
 
@@ -55,10 +59,4 @@ Live questions and the selected answer go to OpenAI using [your ChatGPT plan’s
 
 The source contains a dashboard and reduced Monday modules with synthetic data. It does not connect to anyone else’s machine, inbox, account or private records. This is a push-to-talk test for charts, follow-ups and timing. It does not reproduce a room’s always-on microphone or native wake word.
 
-## Want to try a fix?
-
-No coding experience is required to report a bug. If you already use a coding assistant, open the extracted folder and try this request.
-
-> Read DEVELOPERS.md. Reproduce the blank preview in tests/test_monday.py. Make the smallest change to show complete rows when the summary is empty. Keep unfinished values hidden. Add a test for data arriving in chunks. Run the tests, regenerate the samples with make_samples.py, and tell me how to check it in the browser. Work only in this folder.
-
-Send a patch privately or open a pull request from a fork. [Developer guide](DEVELOPERS.md) · [Third-party notices](NOTICE.md)
+[Contributor handoff](HANDOFF.md) · [Developer guide](DEVELOPERS.md) · [Third-party notices](NOTICE.md)
