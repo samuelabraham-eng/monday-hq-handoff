@@ -1,10 +1,14 @@
 # Monday HQ · Try the dashboard
 
-**Two minutes. No subscription, login or installation.** A phone or computer with a current browser is enough. The demo uses made-up data. No need to connect your ChatGPT account, microphone or any of your files.
+**Two minutes. No subscription, login or installation.** Use a computer with a current browser. The demo uses made-up data. No need to connect your ChatGPT account, microphone or any of your files.
 
-[Download the ZIP](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)
+[**Download the single-file demo**](https://github.com/samuelabraham-eng/monday-hq-handoff/releases/download/v1.0.0/Monday-Preview.html) · [Source ZIP](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)
 
-## Open the downloaded copy
+Open the downloaded `Monday-Preview.html` in a desktop browser, tap **Try the dashboard** and follow the checks below. The file includes all the samples. You can send feedback privately without a GitHub account.
+
+## Want to open the project folder?
+
+To edit the code, choose **Source ZIP** instead.
 
 - **Mac** · Double-click the ZIP, open the extracted folder, then double-click **START.html**.
 - **Windows** · Right-click the ZIP, choose **Extract All**, then open **START.html** inside the new folder.
@@ -27,7 +31,15 @@ The dashboard and chart rendering come from Monday. The browser plays sample ans
 
 The blank preview reproduces a parser issue. The queue and missing final answer are simulations. The live AI service, wake word, microphone, personal records and device connections are intentionally left out. This copy cannot diagnose those parts.
 
-## Want to change the code?
+## Want to try a fix with a coding assistant?
+
+This is optional. Use your own editor or coding assistant if you already have one. Open the unzipped folder containing `run.py`. Paste the request below. You never need anyone else’s login or files.
+
+> Work only in this demo. Read DEVELOPERS.md. Reproduce the blank preview test in tests/test_monday.py. Make the smallest change to show complete rows when the summary is empty. Keep unfinished values hidden. Add a test for data arriving in chunks. Run the test suite, refresh the sample answers with make_samples.py, and tell me what changed and how to check it in the browser.
+
+Reopen **START.html** and try **Preview gap** again. If rows appear before the chart, send the changed files and the test result privately. Leave out logs and account details.
+
+## Technical setup
 
 [Developer guide](DEVELOPERS.md) · [Third-party notices](NOTICE.md)
 
