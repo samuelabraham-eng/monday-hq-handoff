@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="noir">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:,">
+<title>Monday HQ · offline demo</title>
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="demo.css">
+<script src="board.js" defer></script>
+<script src="codex-room.js" defer></script>
+<script src="samples.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<main id="board">
+
+  <section class="top">
+    <div class="clockwrap">
+      <div class="clockstack">
+        <div class="clock"><span id="time">--:--</span><span class="mer" id="mer"></span></div>
+        <div class="dateline" id="date">&nbsp;</div>
+      </div>
+      <div class="brand">
+        <h1>monday hq<span class="demo-tag"> · demo</span></h1>
+        <div class="stamp" id="stamp">sample data</div>
+      </div>
+    </div>
+    <div class="alarm" id="alarm">
+      <div class="lab">SAMPLE DATA</div>
+      <button id="startDemo" type="button" data-ask="compare">Compare &amp; chart <span aria-hidden="true">↗</span></button>
+      <div class="alarmmeta" id="demoMode">Local replay</div>
+    </div>
+    <nav class="scene-controls" aria-label="Room navigation" hidden>
+      <button type="button" id="scenePrivacy" aria-pressed="false">Privacy</button>
+      <button type="button" id="sceneHome"><span aria-hidden="true">←</span> <span id="sceneHomeLabel">Dashboard</span></button>
+    </nav>
+  </section>
+
+  <div class="board-deck" id="boardDeck">
+  <section class="grid">
+
+    <section class="t w2" id="tBookings" aria-labelledby="bookingLabel">
+      <div class="booking-head">
+        <h2 class="lab" id="bookingLabel">STUDIO BOOKINGS</h2>
+      </div>
+      <div class="booking-summary" id="bookingSummary" hidden>
+        <div>
+          <h3>Inquiries</h3>
+          <p class="booking-value" id="bookingInquiries"></p>
+          <p class="sub privhide" id="bookingLatest"></p>
+        </div>
+        <div>
+          <h3>Next confirmed shoot</h3>
+          <p class="booking-value privhide" id="bookingShoot"></p>
+          <p class="sub privhide" id="bookingTitle"></p>
+          <p class="sub privshow" id="bookingPrivate"></p>
+        </div>
+      </div>
+      <p class="mid" id="bookingProblem">Checking the studio</p>
+      <p class="sub" id="bookingStamp" role="status"></p>
+    </section>
+
+    <div class="t gold w2" id="tNeed">
+      <div class="lab" id="needLab">NEEDS YOU</div>
+      <div class="mid" id="needMid">reading the system</div>
+      <div class="sub" id="needSub">&nbsp;</div>
+    </div>
+
+    <div class="t w2" id="tSys">
+      <div class="lab">SYSTEMS</div>
+      <div class="sysgrid" id="sysGrid"></div>
+      <details id="sysMissing" hidden>
+        <summary id="sysMissingCount"></summary>
+        <p id="sysMissingNames"></p>
+      </details>
+    </div>
+
+    <div class="t" id="tConn">
+      <div class="lab">CONNECTIONS</div>
+      <div class="big" id="connBig">&middot;</div>
+      <div class="sub" id="connSub">checking</div>
+    </div>
+
+    <section class="t" id="tWorkspaces">
+      <h2 class="lab">TEST CASES</h2>
+      <nav class="board-links" aria-label="Replay a test case">
+        <button class="board-link" type="button" data-case="preview">Preview gap</button>
+        <button class="board-link" type="button" data-case="slow">Slow follow-up</button>
+        <button class="board-link" type="button" data-case="stall">Stuck working</button>
+      </nav>
+    </section>
+    <div class="t w2" id="tToday">
+      <div class="lab">TODAY</div>
+      <div class="rows" id="todayRows"></div>
+    </div>
+
+    <div class="t w2" id="tAlerts">
+      <div class="lab">ALERTS</div>
+      <div class="rows" id="alertRows"></div>
+    </div>
+
+    <section class="t w2" id="tUpdates" aria-labelledby="updatesLabel">
+      <h2 class="lab" id="updatesLabel">RECENT UPDATES</h2>
+      <div class="update-list privhide" id="updateList" tabindex="0" aria-label="Recent project updates"></div>
+      <p class="sub privshow">Project details hidden</p>
+    </section>
+
+  </section>
+
+  <div class="wb">
+    <div class="wlabel">NOW WORKING</div>
+    <div class="items privhide" id="wbItems"></div>
+    <span class="sub privshow">Work details hidden</span>
+    <div id="bar">
+      <button id="privBtn" type="button">privacy</button>
+      <button id="themeBtn" type="button">theme: noir</button>
+    </div>
+  </div>
+
+<div class="veil" id="veil" aria-hidden="true" inert>
+  <section class="wake" id="wake" aria-label="Monday workspace">
+    <div class="whead">
+      <div class="orbwrap"><span class="borb"></span><span class="wbrand">Monday</span><span class="bst" id="wState">listening</span></div>
+      <button class="wx" id="wakeClose" type="button" aria-label="Close Monday">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <section class="turn-activity" id="turnActivity" aria-label="Room activity" hidden>
+      <div class="turn-main">
+        <div class="turn-head"><strong class="scene-progress" id="roomProgress" role="status"></strong>
+          <span class="room-elapsed" id="roomElapsed" role="timer"></span>
+          <div class="room-settings" id="workingRoomSettings" role="group" aria-label="Current Codex request" hidden></div>
+        </div>
+        <div class="voice-cue" id="roomVoiceCue" hidden>
+      <div class="voice-heading"><span class="voice-mode" id="roomVoiceMode" role="status"></span>
+        <span class="voice-time" id="roomVoiceTime" aria-hidden="true"></span>
+        <span class="voice-meter" id="roomVoiceMeter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <p class="voice-words" id="roomVoiceWords"></p>
+    </div>
+        <div class="room-task-detail">
+          <p class="room-current" id="roomCurrentText"></p>
+          <p class="turn-meta" id="roomActivityDetail"></p>
+        </div>
+        <p class="room-continuity" id="workingRoomContinuity"></p>
+        <p class="turn-meta" id="roomLocalNotice" role="status"></p>
+        <p class="turn-meta" id="roomMessageReceipt" role="status"></p>
+        <div class="room-quick-details">
+          <p class="turn-meta" id="roomVoiceNotice" role="status"></p>
+          <div class="room-companion" id="roomCompanion" role="group" aria-label="Local time" hidden>
+            <span class="clock-label">Local time</span><span id="companionClockDigits"></span><small id="companionClockPeriod"></small>
+          </div>
+        </div>
+        <div class="next-room-settings">
+          <span class="next-settings-label" aria-hidden="true">Next request</span>
+          <div class="room-settings" id="nextRoomSettings" role="group" aria-label="Next request settings" hidden></div>
+        </div>
+      </div>
+      <section class="room-queue" id="roomQueue" aria-labelledby="roomQueueText" hidden>
+        <p class="queue-notice" id="roomQueueText" role="status"></p>
+        <ol id="roomQueueList" role="list" aria-label="Queued requests in order"></ol>
+      </section>
+    </section>
+    <div class="answer-body" id="answerBody" tabindex="0" aria-label="Monday answer">
+      <div class="heard dim" id="wHeard">go ahead</div>
+      <div class="reply" id="wReply" aria-live="polite"></div>
+      <section class="first-room-view" id="firstRoomView" aria-labelledby="firstRoomTitle" hidden>
+        <p class="scene-overline" id="firstRoomState"></p>
+        <h2 class="artifact-title" id="firstRoomTitle"></h2>
+        <p class="artifact-summary" id="firstRoomSummary"></p>
+        <p class="reply" id="firstRoomLead" aria-live="polite"></p>
+        <figure class="room-chart" id="firstRoomChart" aria-label="Comparison values" hidden>
+          <ul class="room-chart-points" role="list"></ul>
+          <div class="room-chart-axis" aria-hidden="true"><div><span>0</span></div></div>
+        </figure>
+        <ul class="artifact-rows" id="firstRoomRows"></ul>
+      </section>
+      <section class="artifact-view" id="artifactView" hidden aria-labelledby="artifactTitle">
+        <div class="room-artifact-head">
+          <div class="artifact-kicker"><span id="artifactKind"></span><span id="artifactCount"></span></div>
+          <div class="room-settings" id="resultRoomSettings" role="group" aria-label="Codex settings for this result" hidden></div>
+          <p class="room-continuity" id="resultRoomContinuity"></p>
+          <nav class="room-history" id="roomHistory" aria-label="Result history" tabindex="-1" hidden>
+            <button type="button" id="roomResultPrevious" aria-label="Previous result"><span aria-hidden="true"></span></button>
+            <span class="room-history-counter" id="roomHistoryCounter" aria-hidden="true"></span><span class="scene-sr" id="roomHistoryReadout" role="status"></span>
+            <button type="button" id="roomResultNext" aria-label="Next result"><span aria-hidden="true"></span></button>
+          </nav>
+        </div>
+        <h2 class="artifact-title" id="artifactTitle"></h2>
+        <p class="artifact-summary" id="artifactSummary"></p>
+        <figure class="room-chart" id="roomChart" aria-label="Comparison values" hidden>
+          <ul class="room-chart-points" role="list"></ul>
+          <div class="room-chart-axis" aria-hidden="true"><div><span>0</span></div></div>
+        </figure>
+        <figure class="room-preview" id="roomPreview" hidden><figcaption id="roomCaption"></figcaption></figure>
+        <div class="room-filters" id="roomFilters" hidden>
+          <label>Search skills<input id="roomSkillSearch" type="search" placeholder="Search by skill or description" autocomplete="off"></label>
+          <label>Package<select id="roomPackage"></select></label>
+          <label id="roomSkillStatusLabel">Status<select id="roomSkillStatus"></select></label>
+        </div>
+        <ul class="artifact-rows" id="artifactRows"></ul>
+        <details class="room-source-details" id="roomSources" hidden><summary>Sources used</summary>
+          <p class="room-provenance" id="roomTools"></p></details>
+      </section>
+      <p class="visual-private">Your answer is hidden while privacy is on.</p>
+    </div>
+      <form class="ask-box" id="askBox" hidden>
+        <h2><label for="askInput" id="askLabel">ask Monday</label></h2>
+        <div class="ask-entry"><input id="askInput" spellcheck="false" type="text" maxlength="600" autocomplete="off" placeholder="Try a sample question…"><div class="ask-actions"><button type="button" id="closeComposer" hidden>Cancel</button><button type="submit">Ask</button></div></div>
+        <button class="example" data-ask="compare" type="button">Compare studio hours</button>
+        <button class="example" data-ask="graph" type="button">Graph fruit counts</button>
+        <button class="example" data-ask="checklist" type="button">Camera kit checklist</button>
+        <p id="askNotice" role="status"></p>
+      </form>
+    <nav class="room-pages" id="roomPages" aria-label="Catalog pages" hidden>
+      <span id="roomPageLabel" role="status"></span><span id="roomFilterCount" role="status" hidden></span>
+      <button type="button" id="roomPrevious">Previous</button><button type="button" id="roomNext">Next</button>
+    </nav>
+    <nav id="quick" aria-label="Try a follow-up" hidden>
+      <button type="button" data-ask="visual">Visualize it</button>
+      <button type="button" data-ask="color">Blue title</button>
+      <button type="button" data-ask="bigger">Larger title</button>
+      <button type="button" data-ask="undo">Undo</button>
+    </nav>
+    <div class="foot"><span id="wakeHint">Press Escape to return to the board.</span>
+      <span id="wakeTouchHint">Tap Dashboard to return to the board.</span>
+      <button class="wmute" id="wakeType" type="button" hidden>Ask another</button></div>
+  </section>
+</div>
+  </div>
+</main>
+<div class="monday connecting" id="monday">
+  <span class="orb"></span>
+  <span class="st" id="mState">voice</span>
+  <div class="room-settings dashboard-settings" id="dashboardRoomSettings" role="group" aria-label="Default Codex room settings" hidden></div>
+  <span class="tx idle" id="mText" role="status">Offline demo</span>
+  <span class="hint" id="mHint"></span>
+  <div class="voice-cue" id="boardVoiceCue" hidden>
+      <div class="voice-heading"><span class="voice-mode" id="boardVoiceMode" role="status"></span>
+        <span class="voice-time" id="boardVoiceTime" aria-hidden="true"></span>
+        <span class="voice-meter" id="boardVoiceMeter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <p class="voice-words" id="boardVoiceWords"></p>
+    </div>
+  <span id="boardVoiceNotice" role="status"></span>
+  <button class="ask-btn close-turn" id="mClose" type="button" hidden>Close out</button>
+  <button class="ask-btn" id="mAsk" type="button">Ask Monday</button>
+</div>
+</body>
+</html>

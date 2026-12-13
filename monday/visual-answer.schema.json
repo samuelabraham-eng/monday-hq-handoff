@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "summary": {"type": "string"},
+    "kind": {"type": "string", "enum": ["answer", "checklist", "comparison", "outline"]},
+    "title": {"type": "string"},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {"label": {"type": "string"}, "detail": {"type": "string"}},
+        "required": ["label", "detail"]
+      }
+    }
+  },
+  "required": ["summary", "kind", "title", "rows"]
+}

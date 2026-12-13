@@ -1,0 +1,63 @@
+/* Controls specific to the offline copy. TV styles stay in board.css. */
+#startDemo {
+  background:transparent;color:var(--bone);font:inherit;font-weight:700;
+  font-size:clamp(16px,2.1vw,36px);letter-spacing:-.045em;
+  padding:4px 0;border:0;cursor:pointer;
+}
+#startDemo span,#startDemo:hover,.brand .stamp{color:var(--accent)}
+#quick {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+#quick[hidden]{display:none}
+#quick button{font-size:clamp(14px,1.1vw,20px);min-height:38px}
+#quick button:first-child{color:var(--accent);border-color:var(--accent)}
+#quick button:hover,.board-link:hover{color:var(--bone);background:var(--tile2)}
+#tWorkspaces .board-links{margin-top:8px}
+#tWorkspaces .board-link{font-size:clamp(14px,1.18vw,21px);line-height:1.25;text-align:left}
+#tWorkspaces .board-link:focus-visible,#startDemo:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:760px) {
+  #quick {gap:5px;margin:4px 0 7px}
+  #quick button{font-size:13px;padding:6px 9px;min-height:34px}
+}
+#bar{opacity:1}
+#bar button {color:var(--bone)}
+#startDemo {text-align:left}
+#startDemo:focus-visible{outline-offset:2px}
+.demo-tag{display:none}
+.in-scene .demo-tag{display:inline;color:var(--accent)}
+.t .lab,.booking-head .lab,.dateline,.sub,.alarmmeta,.scene-controls button,.t .sd,.t .st{color:#b8ac9c}
+.t.gold .sub,.t.gold .lab{color:#493410}
+#sysGrid{align-content:space-around}
+#tNeed{justify-content:center;gap:8px}
+#tWorkspaces .board-links {gap:clamp(2px,.65vh,10px)}
+#tWorkspaces .board-link {padding:3px 0}
+@media(max-width:1100px){
+  html,body{height:auto;min-height:100%}
+  body.in-scene #board{height:100dvh;min-height:0}
+  .t{padding:13px 15px;gap:6px}
+  .t .lab{font-size:12px}
+  .alarm{padding:12px 15px}
+  .alarmmeta{font-size:12px}
+  .booking-value{font-size:clamp(16px,4.2vw,23px)}
+  .sysgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  #tWorkspaces .board-link{padding:5px 0}
+  .wb{margin-bottom:75px}
+  .in-scene .board-deck>.grid,.in-scene .board-deck>.wb{display:none}
+  .in-scene .board-deck>.veil{overflow:hidden}
+}
+@media(max-width:560px){
+  #tWorkspaces{grid-row:3}
+  .sysrow .sd{font-size:12px}
+  .booking-summary{column-gap:8px}
+  .booking-summary>div+div{padding-left:8px}
+  .booking-summary .sub{font-size:12px}
+  .board-deck .wake .foot{padding-bottom:env(safe-area-inset-bottom)}
+  .scene-controls button{padding:0 6px}
+  .scene-controls #sceneHome{padding:0 9px}
+  #wakeHint{display:none}
+  #wakeTouchHint{display:inline}
+}
+@media(min-width:1101px) and (max-height:700px){
+  .board-deck>.grid{grid-template-rows:repeat(3,minmax(138px,1fr));overflow:auto}
+}
+@media(max-width:760px){
+  .room-chart-axis span{left:clamp(.55ch,var(--zero),calc(100% - .55ch))}
+}
