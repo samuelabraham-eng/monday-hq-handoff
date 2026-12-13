@@ -65,11 +65,11 @@
       <p class="sub" id="bookingStamp" role="status"></p>
     </section>
 
-    <div class="t gold w2" id="tNeed">
+    <button type="button" class="t gold w2" id="tNeed" data-ask="compare">
       <div class="lab" id="needLab">NEEDS YOU</div>
       <div class="mid" id="needMid">reading the system</div>
       <div class="sub" id="needSub">&nbsp;</div>
-    </div>
+    </button>
 
     <div class="t w2" id="tSys">
       <div class="lab">SYSTEMS</div>
@@ -210,10 +210,11 @@
     </div>
       <form class="ask-box" id="askBox" hidden>
         <h2><label for="askInput" id="askLabel">ask Monday</label></h2>
-        <div class="ask-entry"><input id="askInput" spellcheck="false" type="text" maxlength="600" autocomplete="off" placeholder="Try a sample question…"><div class="ask-actions"><button type="button" id="closeComposer" hidden>Cancel</button><button type="submit">Ask</button></div></div>
+        <div class="ask-entry"><input id="askInput" spellcheck="false" type="text" maxlength="600" autocomplete="off" placeholder="Try “Compare studio hours”"><div class="ask-actions"><button type="button" id="closeComposer" hidden>Cancel</button><button type="submit">Ask</button></div></div>
         <button class="example" data-ask="compare" type="button">Compare studio hours</button>
         <button class="example" data-ask="graph" type="button">Graph fruit counts</button>
         <button class="example" data-ask="checklist" type="button">Camera kit checklist</button>
+        <p id="askTip">Try the sample buttons or type a button label. General AI chat is off.</p>
         <p id="askNotice" role="status"></p>
       </form>
     <nav class="room-pages" id="roomPages" aria-label="Catalog pages" hidden>

@@ -1,56 +1,34 @@
-# Monday HQ | Dashboard and visual answers
+# Monday HQ · Try the dashboard
 
-**Open [START.html](START.html)** in a browser after unzipping the folder. The sample buttons work offline. Use the Python version below for custom numbers and to see parser edits. Please keep this copy private.
+**Two minutes. No subscription, login or installation.** A phone or computer with a current browser is enough. The demo uses made-up data. No need to connect your ChatGPT account, microphone or any of your files.
 
-Monday takes a spoken or typed question, shows an early answer on a TV, then updates it as more information arrives. “Visualize it” should use the result I am looking at, including an older result selected with the arrows. “Make it bigger” and “Make the title blue” should change that display immediately without rewriting the answer.
+[Download the ZIP](https://github.com/samuelabraham-eng/monday-hq-handoff/archive/refs/heads/main.zip)
 
-**What I’ve seen in the room** · Sometimes the TV stays on Working, misses a follow-up during a slow answer, or replaces an answer with text describing the requested edit. Some isolated checks have worked since then. The live cause is still open. This kit starts at typed text and simulated events. It cannot test microphone pickup, speech recognition, the native app, model latency or reconnects.
+## Open the downloaded copy
 
-## Run locally
+- **Mac** · Double-click the ZIP, open the extracted folder, then double-click **START.html**.
+- **Windows** · Right-click the ZIP, choose **Extract All**, then open **START.html** inside the new folder.
+- **If you see code** · Open the extracted file with a browser. Keep the dashboard folder beside it.
 
-Use Python 3.10 or newer from this folder. No packages, sign-in, API keys or setup files required. On Windows, substitute `py -3` for `python3`.
+## How you can help
 
-```sh
-python3 -B run.py
-```
+1. Tap **Try the dashboard → Compare & chart → Visualize it**. Check for North 12, South 8 and West 16 hours. Do the labels, bars and numbers agree?
+2. Tap **Blue title → Larger title → Undo → Undo**. Do the numbers stay put and the title return to normal?
+3. Tap **Dashboard → Slow follow-up**. Can you tell that Monday heard the second request? Use the arrows to compare the two results.
+4. Try **Preview gap** or **Stuck working**. The first stays blank for four seconds. The second waits until you tap **Close out**. What would make it clear what to do next?
 
-Open the printed loopback URL. Stop with Ctrl+C. Reload the browser after JS or CSS edits. Restart the server after Python edits.
+**Send a private reply to whoever shared the link.** A screenshot of just the demo helps. You can copy this sentence.
 
-1. Choose **Compare & chart** then **Visualize it**. Verify North 12, South 8, West 16 hours. Use **Blue title**, **Larger title**, then **Undo** twice. The title should revert in two steps without changing the bars.
-2. Choose **Ask another** and type `Graph apples ten, oranges twenty and pears eight`. The bars should be 10, 20 and 8. Go back to Studio hours with the left arrow. **Visualize it** should still use hours.
-3. Try **Close out** during a slow answer. A late event should never reopen it. **Privacy** clears the demo history. Refresh to reset all state.
+> I tried ___ on my ___. I expected ___. Instead, I saw ___. I’d change ___.
 
-## Where help would be useful
+## What is real here?
 
-| Priority | How to reproduce | What a good fix would do |
-| --- | --- | --- |
-| 1. Preview gap, reproduced in the parser | **Preview gap** feeds a comparison with an empty summary into `ScreenStream.feed`. The stream returns no preview. The same card produces a final chart. The four-second wait is artificial. | Render completed rows early without inventing data, showing partial fields or dropping a better first view. Cover split chunks and blank summaries. |
-| 2. Pending state, simulated event loss | **Stuck working** injects a transcript, a working panel, then idle without a terminal answer. The TV remains pending until **Close out**. | Offer a useful stalled state with cancel or retry. Do not treat every idle signal as completion. Prove a canceled turn stays closed. |
-| 3. Follow-ups, simulated timing | **Slow follow-up** queues “Visualize it” during a comparison. This shows the intended behavior. Run the transcript diagnostic below to check a different failure boundary. | Keep the first answer until a replacement is usable. Apply each request once to the intended result. Preserve explicit close, undo and privacy. |
+The dashboard and chart rendering come from Monday. The browser plays sample answers. Try the buttons or type their labels. It returns to the dashboard about 45 seconds after a completed answer. Refresh to reset.
 
-```sh
-python3 -B -m unittest discover -s tests -v
-python3 -B -m diagnostics.busy
-```
+The blank preview reproduces a parser issue. The queue and missing final answer are simulations. The live AI service, wake word, microphone, personal records and device connections are intentionally left out. This copy cannot diagnose those parts.
 
-Baseline is 19 passes and one expected failure. Start with `LiveCards.test_empty_summary_should_still_stream_valid_rows` in `tests/test_monday.py`. Remove its expected-failure decorator when fixed. Run `python3 -B make_samples.py` to refresh file-mode fixtures after Python changes.
+## Want to change the code?
 
-The reduced busy filter accepts “Undo that” in an open conversation and ignores it after expiry. “Hey Monday, undo that” passes both. These are simulated states, separate from the keyboard flow. Check the tradeoff with background speech before broadening the filter.
+[Developer guide](DEVELOPERS.md) · [Third-party notices](NOTICE.md)
 
-## Code map
-
-| Area | Entry points |
-| --- | --- |
-| Question to card | `monday/room_first_view.py` parses values. `room_visual.py` checks units, builds chart points and contains the passive HTML renderer. Avoid plotting identifiers, dates or mixed units. |
-| Streaming | `monday/room_stream.py` reads completed fields. Compare its validation with `visual-answer.schema.json` and `Card.from_panel`. `run.py → preview_gap()` supplies the fixture. |
-| Selection and edits | `room_surface.py`, `room_style.py` and the extracted `router.py` interpret display commands. `room_history.py` holds the original history logic for tests. `diagnostics/busy.py` isolates the generic transcript gate. |
-| TV rendering | `dashboard/TV14-board.html` and `board.css` contain the layout. In `board.js` follow `beginQuestion`, `receiveRoomFollowup`, `setMonday` and `finishRoomWait`. In `codex-room.js` follow `showCodexRoom`, `paintRoomChart`, `reportRoomSurface` and `applyRoomTransform`. |
-| Demo only | `monday/demo.py` and `run.py` replace the live services. `dashboard/demo.js` simulates transport, queue, history and timing. `samples.js` contains generated examples. `demo.css` styles the demo controls. |
-
-The TV and Monday modules are trimmed source extracts. The demo intentionally shows comparisons as rows first. The full app can chart them immediately or retain a local first view while streaming. This is why the parser mismatch alone cannot explain the live symptoms.
-
-The adapter only serves the listed dashboard assets and handles `POST /respond` locally with the supplied text, visible surface and selected card. File mode uses precomputed answers. Both modes omit the original repositories, user records, histories, recordings, private prompts, account connections, device access and native actions. The clock uses the viewing device. Use invented examples only.
-
-## Send back
-
-Please return a small patch or a ZIP of changed files, one failing example, the expected result and the test output. A screenshot using the demo numbers is helpful. Mention whether the change affects the extracted logic or only the simulation. Please avoid sending environment files, logs or credentials. Third-party notices are in [NOTICE.md](NOTICE.md).
+Python 3.10+ is optional for custom numbers and parser tests. It uses only the standard library and runs on your computer. No API keys or paid services are required.

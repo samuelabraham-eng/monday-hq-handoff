@@ -88,7 +88,7 @@ function renderNeedsYou(worstConn, systems, today) {
   if (pendingInquiryCount > 0) {
     lab.textContent = 'TRY MONDAY';
     mid.textContent = 'Compare studio hours';
-    sub.textContent = 'Select Compare & chart, then Visualize it.';
+    sub.textContent = 'Tap here, then select Visualize it.';
     return;
   }
   lab.textContent = 'STUDIO';
@@ -207,7 +207,7 @@ function renderBoard(d) {
   renderToday(d.today);
   renderAlerts(d.alerts);
   renderLanes(d.lanes);
-  $('stamp').textContent = 'offline demo';
+  $('stamp').textContent = 'sample demo';
 }
 var clearRoomHistoryOnConnect = false;
 $('privBtn').addEventListener('click', function () {

@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>Monday HQ | Developer handoff</title>
+<title>Monday HQ | Two-minute test</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#100e0c;color:#f1ebdf;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{width:min(100% - 44px,1000px);margin:auto;padding:32px 0}
-header,footer,.row,.scope{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header{border-bottom:1px solid #3b3026;padding-bottom:18px}
 header strong{font-size:21px;letter-spacing:-1px}
 small,.label{font-size:11px;font-weight:650;letter-spacing:1.6px;text-transform:uppercase;color:#c9a96a}
@@ -32,24 +32,27 @@ article{display:grid;grid-template-columns:185px 1fr;align-items:baseline;border
 article h3{margin:0;font-size:17px;letter-spacing:-.015em}
 article p{margin:0;font-size:15px}
 article small{display:block;margin-top:3px;font-size:10px}
-footer{margin-top:14px;align-items:baseline;border-top:1px solid #3b3026;padding:15px 0;font-size:14px;color:#c2b7a8}
-footer span:last-child{color:#d9b978;white-space:nowrap}
-code{color:#f1ebdf;font-size:.95em}
+aside{margin-top:14px;border-top:1px solid #3b3026;padding:20px 0 10px}
+aside p{margin:4px 0;font-size:15px}
+blockquote{color:#e3c481;font-size:17px;margin:12px 0}
+.easy{font-size:15px;color:#d9cbb4}
+.hero{margin:32px 0}
 @media(max-width:720px){
 main{padding:18px 0}.hero{grid-template-columns:1fr;gap:26px;margin:30px 0}
 article{grid-template-columns:1fr;gap:6px}article h3{display:flex;justify-content:space-between;align-items:center}
-footer{flex-direction:column;gap:8px}figure{padding:18px}header small{font-size:10px;text-align:right}
+figure{padding:18px}header small{font-size:10px;text-align:right}
 }
 </style>
 </head>
 <body>
 <main>
-<header><strong>monday hq</strong><small>Developer handoff</small></header>
+<header><strong>monday hq</strong><small>Two-minute test</small></header>
 <section class="hero">
   <div>
     <h1>Keep the answer on screen.</h1>
-    <p>Monday is a voice assistant for a TV dashboard. Help me get from a question to a readable chart, then edit that same chart without losing the numbers.</p>
-    <a href="dashboard/TV14-board.html">Open the offline demo &nbsp; ↗</a>
+    <p>Monday is a voice assistant for a TV. Can you turn a table into a chart and change its title without losing the numbers?</p>
+    <p class="easy">No sign-in, subscription or install. Use the buttons. This demo uses sample answers and leaves the mic off.</p>
+    <a href="dashboard/TV14-board.html">Try the dashboard &nbsp; ↗</a>
   </div>
   <figure aria-label="Expected chart for the studio hours example">
     <figcaption>Studio hours <small>Sample result</small></figcaption>
@@ -59,11 +62,14 @@ footer{flex-direction:column;gap:8px}figure{padding:18px}header small{font-size:
   </figure>
 </section>
 <h2>What to try</h2>
-<article><h3>Compare &amp; chart<small>Target behavior</small></h3><p>Select <b>Visualize it</b>. Check the three values above. Try <b>Blue title</b>, <b>Larger title</b> and <b>Undo</b>. The chart should stay put. Return with <b>Dashboard</b>.</p></article>
-<article><h3>Preview gap<small>Reproduced</small></h3><p>Start here for a fix. A blank summary hides valid rows during streaming. The final chart appears after a simulated four seconds. Can we show the rows as they arrive?</p></article>
-<article><h3>Slow follow-up<small>Simulated</small></h3><p>Watch “Visualize it” queue while the first answer loads. It should run once, use the same values and leave both results available through the arrows.</p></article>
-<article><h3>Stuck working<small>Simulated</small></h3><p>The final event never arrives. The screen keeps waiting. Use <b>Close out</b> to recover. How should Monday flag a stalled answer and offer a retry?</p></article>
-<footer><span>Use sample data only. Please send back changed files and a test case privately.</span><span>Setup and code map in README.md</span></footer>
+<article><h3>Compare &amp; chart<small>First test</small></h3><p>Tap <b>Compare &amp; chart</b>, then <b>Visualize it</b>. Look for 12, 8 and 16 hours. Try <b>Blue title</b>, <b>Larger title</b> and <b>Undo</b> twice. The bars should stay put. Tap <b>Dashboard</b> to return.</p></article>
+<article><h3>Preview gap<small>Known bug</small></h3><p>Tap <b>Preview gap</b>. The values are available, but the screen stays blank for four seconds before the chart appears. What would you want to see while you wait?</p></article>
+<article><h3>Slow follow-up<small>Simulated</small></h3><p>Tap <b>Slow follow-up</b>. “Visualize it” queues automatically. Can you tell it was heard? After the chart appears, use the arrows to switch between the two results.</p></article>
+<article><h3>Stuck working<small>Simulated</small></h3><p>Tap <b>Stuck working</b>. This example waits forever on purpose. Tap <b>Close out</b>. Does the dashboard come back and stay open?</p></article>
+<aside><h2>Tell me what happened</h2>
+<p>Send a private reply to the person who shared this link. No code or GitHub account needed.</p>
+<blockquote>“I tried ___ on my ___. I expected ___. Instead, I saw ___. I’d change ___.”</blockquote>
+<p>A screenshot of just the demo helps. Finished answers normally close after 45 seconds.</p></aside>
 </main>
 </body>
 </html>

@@ -7,7 +7,14 @@ const {questions, replies, visuals} = sample;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 function keyFor(text) {
   const norm = s => s.replace(/^(?:hey +)?monday[ ,]+/i,'').trim().replace(/[.!?]+$/,'').toLowerCase();
-  return Object.keys(questions).find(key => norm(questions[key]) === norm(text));
+  const label = norm(text);
+  const aliases = new Map([
+    ['compare & chart','compare'],['compare and chart','compare'],['compare studio hours','compare'],
+    ['graph fruit counts','graph'],['camera kit checklist','checklist'],['blue title','color'],
+    ['larger title','bigger'],['undo','undo'],['visualise it','visual'],['visualize','visual'],
+    ['next','next'],['previous','previous'],['dashboard','close'],['close','close']
+  ]);
+  return aliases.get(label) || Object.keys(questions).find(key => norm(questions[key]) === label);
 }
 
 async function resolveDemo(text, surface, selected) {
@@ -22,7 +29,7 @@ async function resolveDemo(text, surface, selected) {
   const key = keyFor(text);
   if (key === 'visual') return visuals[selected?.title] || {notice:'Choose Compare & chart first.'};
   if (replies[key]) return structuredClone(replies[key]);
-  return {notice:'This preview uses sample commands. Try “Graph apples ten, oranges twenty and pears eight” or run the Python demo for custom values.'};
+  return {notice:'Choose Ask another and type “Compare studio hours” or “Graph fruit counts”. This demo plays sample answers.'};
 }
 
 // Demo transport only. The TV code still consumes individual room events.
@@ -102,7 +109,7 @@ class DemoSocket {
       }
     }
     try {
-      const command = key === 'slow' ? questions.compare : key === 'preview' ? questions.preview : text;
+      const command = key === 'slow' ? questions.compare : (questions[key] || text);
       const data = await resolveDemo(command, this.surface, this.results[this.index] || null);
       if (!valid()) return;
       if (key === 'preview') {
@@ -144,7 +151,7 @@ class DemoSocket {
       }
     } catch (error) {
       if (!valid()) return;
-      this.room({kind:'error',title:'Demo unavailable',summary:'Check the local Python process or reopen the file preview.'});
+      this.room({kind:'error',title:'Demo unavailable',summary:'Reload the page and try the sample again.'});
       console.error(error);
     }
     if (!valid()) return;
@@ -179,7 +186,8 @@ renderBoard({
   ],
   lanes:[{machine:'Monday',note:'sample answers only'}]
 });
-$('demoMode').textContent = usePython ? 'Local Python · no mic' : 'Offline replay · no mic';
+$('demoMode').textContent = usePython ? 'Local Python · no mic' : 'Sample answers · no mic';
+if (usePython) $('askTip').textContent = 'Custom numbers work here. Try “Graph North 8 hours and South 5 hours”.';
 document.querySelectorAll('[data-ask],[data-case]').forEach(button => {
   button.addEventListener('click', () => sendQuestion(questions[button.dataset.ask || button.dataset.case]));
 });

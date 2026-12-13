@@ -61,3 +61,8 @@
 @media(max-width:760px){
   .room-chart-axis span{left:clamp(.55ch,var(--zero),calc(100% - .55ch))}
 }
+
+button#tNeed{font:inherit;text-align:left;align-items:flex-start;cursor:pointer}
+button#tNeed:focus-visible{outline:3px solid var(--bone);outline-offset:-4px}
+button#tNeed:hover .mid{text-decoration:underline;text-underline-offset:3px}
+#askTip{color:#c2b7a8;line-height:1.45}
